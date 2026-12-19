@@ -1,0 +1,51 @@
+{
+  "name": "saravan-expert-system",
+  "productName": "سامانه کارشناسی متوسطه دوم سراوان",
+  "version": "1.0.0",
+  "description": "سامانه کارشناسی متوسطه دوم شهرستان سراوان",
+  "author": "Saravan Education",
+  "license": "UNLICENSED",
+  "main": "main.js",
+  "scripts": {
+    "prepare-app": "node scripts/prepare.js",
+    "start": "npm run prepare-app && electron .",
+    "dist": "npm run prepare-app && electron-builder --win nsis --x64 --publish never"
+  },
+  "dependencies": {},
+  "devDependencies": {
+    "@fontsource/vazirmatn": "^5.0.0",
+    "chart.js": "4.4.1",
+    "electron": "^33.0.0",
+    "electron-builder": "^25.0.0",
+    "exceljs": "4.4.0",
+    "html2canvas": "1.4.1",
+    "jspdf": "2.5.1",
+    "xlsx": "0.18.5"
+  },
+  "build": {
+    "appId": "ir.saravan.expertsystem",
+    "productName": "سامانه کارشناسی متوسطه دوم سراوان",
+    "copyright": "Saravan Education",
+    "asar": true,
+    "files": ["main.js", "app/**/*", "package.json"],
+    "directories": { "output": "dist", "buildResources": "build" },
+    "win": {
+      "target": [{ "target": "nsis", "arch": ["x64"] }],
+      "icon": "build/icon.ico",
+      "artifactName": "Saravan-Expert-System-Setup-${version}-x64.exe"
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "سامانه کارشناسی سراوان",
+      "uninstallDisplayName": "سامانه کارشناسی متوسطه دوم سراوان",
+      "deleteAppDataOnUninstall": false,
+      "installerIcon": "build/icon.ico",
+      "uninstallerIcon": "build/icon.ico",
+      "language": "1065"
+    }
+  }
+}
